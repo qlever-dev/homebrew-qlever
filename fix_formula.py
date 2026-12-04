@@ -3,10 +3,12 @@
 
 import re
 import subprocess
-import sys
 from pathlib import Path
 
-PYTHON_VERSION = f"python@{sys.version_info.major}.{sys.version_info.minor}"
+# The Python of the formula must be the one that Homebrew's python-matplotlib
+# uses, because the venv can only import packages installed for its own Python.
+# Check with `brew deps python-matplotlib` and update this when it changes.
+PYTHON_VERSION = "python@3.15"
 
 formula_path = Path("Formula/qlever-control.rb")
 patches_dir = Path("Patches")
