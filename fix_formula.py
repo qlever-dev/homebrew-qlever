@@ -76,6 +76,10 @@ if "patch do" not in content:
             "qleverfile-use-native-system.patch",
             "Run QLever natively by default (`--system` and `setup-config`)",
         ),
+        (
+            "stop-tailing-permission-error.patch",
+            "Ignore EPERM when stopping the log tail on macOS (until qlever-control 0.7.1)",
+        ),
     ]
 
     patch_blocks = []

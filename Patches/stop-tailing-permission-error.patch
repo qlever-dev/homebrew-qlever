@@ -1,0 +1,14 @@
+diff --git a/src/qlever/util.py b/src/qlever/util.py
+--- a/src/qlever/util.py
++++ b/src/qlever/util.py
+@@ -967,7 +967,9 @@ def stop_tailing(tail_proc: subprocess.Popen) -> None:
+     pid = tail_proc.pid
+     if not isinstance(pid, int) or pid <= 1:
+         return
+-    with contextlib.suppress(ProcessLookupError):
++    # On macOS, signalling a group whose processes have already exited but
++    # were not yet reaped fails with EPERM, so ignore that as well.
++    with contextlib.suppress(ProcessLookupError, PermissionError):
+         os.killpg(pid, signal.SIGTERM)
+ 
+ 

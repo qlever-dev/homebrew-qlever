@@ -149,6 +149,12 @@ class QleverControl < Formula
     sha256 "16ea5c7a3b92152a1e8e5f23a7738ecf3d6ec9ad4764e76cca2bd6ceaa997aa5"
   end
 
+  # Ignore EPERM when stopping the log tail on macOS (until qlever-control 0.7.1)
+  patch do
+    url "file://#{File.expand_path('../Patches/stop-tailing-permission-error.patch', __dir__)}"
+    sha256 "2b71ed4834b36536bcbbab43dbf5de020a6a6f18c3cf19da8fb2501758d50ad6"
+  end
+
   def install
     virtualenv_install_with_resources
 
