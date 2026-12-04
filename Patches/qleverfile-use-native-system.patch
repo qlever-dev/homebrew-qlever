@@ -1,7 +1,7 @@
 diff --git a/src/qlever/qleverfile.py b/src/qlever/qleverfile.py
 --- a/src/qlever/qleverfile.py
 +++ b/src/qlever/qleverfile.py
-@@ -359,7 +359,7 @@ class Qleverfile:
+@@ -564,7 +564,7 @@ class Qleverfile:
              "--system",
              type=str,
              choices=Containerize.supported_systems() + ["native"],
@@ -10,3 +10,15 @@ diff --git a/src/qlever/qleverfile.py b/src/qlever/qleverfile.py
              help=(
                  "Whether to run commands like `index` or `start` "
                  "natively or in a container, and if in a container, "
+diff --git a/src/qlever/commands/setup_config.py b/src/qlever/commands/setup_config.py
+--- a/src/qlever/commands/setup_config.py
++++ b/src/qlever/commands/setup_config.py
+@@ -98,6 +98,8 @@ class SetupConfigCommand(QleverCommand):
+                     str(arg_value),
+                     False,
+                 )
++        # Homebrew: without an explicit `--system`, run QLever natively.
++        updates.setdefault("runtime", {}).setdefault("SYSTEM", ("native", False))
+         # Written last, so that it wins over an explicit `--system`.
+         if qlever_is_running_in_container:
+             if args.system is not None and args.system != "native":

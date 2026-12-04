@@ -4,8 +4,8 @@ class QleverControl < Formula
   desc "Command-line tool for QLever graph database"
   homepage "https://github.com/qlever-dev/qlever-control"
   license "Apache-2.0"
-  url "https://files.pythonhosted.org/packages/3c/2b/af5aa7bf814d51b5a5670ae5489f95ecf28a49545b40c61c9382b891add8/qlever-0.6.0.tar.gz"
-  sha256 "3bd3fb700016afeaad738ada4df5f056cacb2fdf7a68886969459a56dc449ca2"
+  url "https://files.pythonhosted.org/packages/b9/79/d8bc89b58ceebfa79ffc024d0f7f2dd252b6357d7b28e001337df9a29cea/qlever-0.7.0.tar.gz"
+  sha256 "4638b71ff30cf0a12e6b3239d302166973b1cd2342b9d1375aa5370673fdd173"
 
   depends_on "numpy"
   depends_on "python-matplotlib"
@@ -140,27 +140,32 @@ class QleverControl < Formula
   # Disable argcomplete warning for Homebrew installations
   patch do
     url "file://#{File.expand_path('../Patches/disable-autocompletion-warning.patch', __dir__)}"
-    sha256 "00bb2c4dc24181e7169fcf31b395a8e29e7144a182c43037710739487c294f62"
+    sha256 "0e78c8b88399668d220f80288c60e3a13d4742658070ac20e4e6f8f1e52ea0a9"
   end
 
-  # Update all Qleverfiles to use SYSTEM = native by default
+  # Run QLever natively by default (`--system` and `setup-config`)
   patch do
     url "file://#{File.expand_path('../Patches/qleverfile-use-native-system.patch', __dir__)}"
-    sha256 "e037c7829862ae8c41b6bdc8ba613bcc37fc50e3c2a0a4dc9d4c50f11698c004"
+    sha256 "16ea5c7a3b92152a1e8e5f23a7738ecf3d6ec9ad4764e76cca2bd6ceaa997aa5"
   end
 
   def install
     virtualenv_install_with_resources
 
-    # Install shell completions
-    generate_completions_from_executable(
-      libexec/"bin/register-python-argcomplete", "qlever",
-      shells: [:bash, :zsh, :fish]
-    )
+    # Install shell completions for both commands. The files are named after
+    # the command, and the shell is passed as `--shell=<shell>`.
+    %w[qlever qeval].each do |script|
+      generate_completions_from_executable(
+        libexec/"bin/register-python-argcomplete", script,
+        base_name: script, shell_parameter_format: :arg,
+        shells: [:bash, :zsh, :fish]
+      )
+    end
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/qlever --version")
+    assert_match version.to_s, shell_output("#{bin}/qeval --version")
     system libexec/"bin/python", "-c", "import matplotlib, numpy"
   end
 end

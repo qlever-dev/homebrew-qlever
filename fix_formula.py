@@ -72,7 +72,7 @@ if "patch do" not in content:
         ),
         (
             "qleverfile-use-native-system.patch",
-            "Update all Qleverfiles to use SYSTEM = native by default",
+            "Run QLever natively by default (`--system` and `setup-config`)",
         ),
     ]
 
@@ -97,11 +97,15 @@ if "patch do" not in content:
 if "generate_completions_from_executable" not in content:
     shell_completion_block = """
 
-    # Install shell completions
-    generate_completions_from_executable(
-      libexec/"bin/register-python-argcomplete", "qlever",
-      shells: [:bash, :zsh, :fish]
-    )"""
+    # Install shell completions for both commands. The files are named after
+    # the command, and the shell is passed as `--shell=<shell>`.
+    %w[qlever qeval].each do |script|
+      generate_completions_from_executable(
+        libexec/"bin/register-python-argcomplete", script,
+        base_name: script, shell_parameter_format: :arg,
+        shells: [:bash, :zsh, :fish]
+      )
+    end"""
     content = re.sub(
         r"(virtualenv_install_with_resources)\n(  end)",
         r"\1" + shell_completion_block + r"\n\2",
@@ -113,6 +117,7 @@ content = re.sub(
     r"test do.*?end",
     "test do\n"
     '    assert_match version.to_s, shell_output("#{bin}/qlever --version")\n'
+    '    assert_match version.to_s, shell_output("#{bin}/qeval --version")\n'
     '    system libexec/"bin/python", "-c", "import matplotlib, numpy"\n'
     "  end",
     content,
