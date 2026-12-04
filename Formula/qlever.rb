@@ -1,19 +1,13 @@
 class Qlever < Formula
   desc "High-performance graph database implementing the RDF and SPARQL standards"
   homepage "https://github.com/ad-freiburg/qlever"
-  version "0.6.0"
-  revision 1
+  version "0.7.0"
   license "Apache-2.0"
-  
-  url "https://packages.qlever.dev/mac/qlever_0.6.0-1_macos_arm64.tar.gz"
-  sha256 "e496c08902a8e4a2262dfcea8106f00feaa6060cabdfcf55e4838639396022f3"
 
-  depends_on "icu4c@78"
-  depends_on "jemalloc"
-  depends_on "openssl@3"
+  url "https://packages.qlever.dev/mac/qlever_0.7.0_macos_arm64.tar.gz"
+  sha256 "cd42a069a781653c6bb7cc2f450103e07f135087100588dd188b41be8fd2fd8b"
+
   depends_on "qlever-control"
-  depends_on "xz"
-  depends_on "zstd"
   depends_on arch: :arm64
   depends_on :macos
 
